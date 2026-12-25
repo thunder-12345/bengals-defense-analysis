@@ -1,0 +1,10 @@
+# R session files
+.RData
+.RDataTmp*
+.Rhistory
+.Rproj.user/
+
+# Raw play-by-play data (~98 MB); Script.R downloads it with nflreadr
+play_by_play_2025.csv
+
+.DS_Store
