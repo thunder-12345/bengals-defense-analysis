@@ -1,0 +1,34 @@
+Bengals pass defense 2025: 533 plays
+
+1. Linear model with bootstrap 95% intervals (2,000 resamples)
+            estimate   2.5%  97.5%
+(Intercept)    7.211  6.343  8.116
+air_yards      0.108  0.001  0.230
+no_huddle     -2.783 -4.694 -0.615
+
+2. Error on unseen plays, in yards (10-fold cross-validation, 20 repeats)
+Always predict the average                     Linear 
+                     9.638                      9.601 
+        Smooth curve (GAM) 
+                     9.572 
+
+3. What happens at each throw depth (air yards)
+          plays gained_pct yards_when_gained yards_per_play
+0 or less   120       72.5               9.0            6.3
+1 to 5      160       76.2               9.6            7.3
+6 to 10      92       56.5              12.0            6.8
+11 to 15     67       56.7              18.6           10.5
+16 to 20     43       44.2              21.2            9.4
+Over 20      51       31.4              32.1           10.1
+
+4. Two-part model
+Chance the play gains yards (logistic, odds ratios):
+            odds_ratio 2.5 % 97.5 %
+(Intercept)      2.740 2.139  3.510
+air_yards        0.939 0.921  0.958
+no_huddle        1.051 0.508  2.177
+Yards when it does (gamma, multipliers):
+            multiplier 2.5 % 97.5 %
+(Intercept)      9.570 8.768 10.445
+air_yards        1.043 1.034  1.052
+no_huddle        0.704 0.533  0.930
