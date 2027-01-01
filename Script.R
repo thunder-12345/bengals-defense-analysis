@@ -1,7 +1,7 @@
 # Load necessary libraries/packages
-install.packages("nfl4th")
-install.packages("tidyverse")
-install.packages("nflreadr")   
+for (package in c("tidyverse", "nflreadr")) {
+  if (!requireNamespace(package, quietly = TRUE)) install.packages(package)
+}
 
 library(nflreadr)
 library(tidyverse)
